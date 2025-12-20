@@ -12,7 +12,7 @@ export function Card({ children, className, onClick }: CardProps) {
         <div
             onClick={onClick}
             className={cn(
-                "bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md",
+                "bg-brand-bg-secondary rounded-2xl border border-brand-border/20 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md",
                 className
             )}
         >

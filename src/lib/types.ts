@@ -11,5 +11,8 @@ export interface Agency {
     portfolio: string[];
     whatsapp?: string;
     email?: string;
+    website?: string;
+    instagram?: string;
+    behance?: string;
     createdAt?: any; // Firestore Timestamp
 }

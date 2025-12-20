@@ -16,8 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Coconot | Connect with Top Marketing Agencies",
-  description: "The premium marketplace for verified marketing agencies in Mexico.",
+  title: "Coconot | Conecta con las mejores Agencias de Marketing",
+  description: "El marketplace premium de agencias de marketing verificadas en México.",
+  icons: {
+    icon: "/images/icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -26,9 +29,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-orange-200 selection:text-orange-900 bg-[#F9F9F7]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-[#E5DED2] selection:text-[#685D54] bg-brand-bg-main`}
       >
         <SmoothScroll>
           <Navbar />

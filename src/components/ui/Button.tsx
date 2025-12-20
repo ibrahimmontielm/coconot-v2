@@ -20,10 +20,13 @@ export function Button({
 }: ButtonProps) {
     const variants = {
         primary:
-            "bg-gradient-to-r from-orange-500 to-purple-600 text-white shadow-lg shadow-orange-500/20 border-transparent",
-        secondary: "bg-gray-100 text-gray-900 border-transparent hover:bg-gray-200",
-        outline: "bg-transparent border-gray-200 text-gray-900 hover:bg-gray-50",
-        ghost: "bg-transparent text-gray-600 hover:text-gray-900 shadow-none",
+            "bg-brand-text-main text-brand-bg-main border-transparent hover:opacity-90",
+        secondary:
+            "bg-brand-bg-secondary/30 text-brand-text-main border-transparent hover:bg-brand-bg-secondary/50",
+        outline:
+            "bg-transparent border-brand-border text-brand-text-main hover:bg-brand-bg-secondary/30",
+        ghost:
+            "bg-transparent text-brand-text-muted hover:text-brand-text-main shadow-none",
     };
 
     const sizes = {
@@ -34,10 +37,11 @@ export function Button({
 
     return (
         <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
             className={cn(
-                "rounded-full font-medium transition-colors duration-200 flex items-center justify-center gap-2 border cursor-pointer",
+                "rounded-full font-medium transition-all duration-300 ease-in-out flex items-center justify-center gap-2 border cursor-pointer",
                 variants[variant],
                 sizes[size],
                 className

@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9F9F7;
-  --foreground: #171717;
+  --background: #F7F6F2;
+  --foreground: #232323;
+  /* Brand Colors */
+  --brand-bg-main: #F7F6F2;
+  --brand-bg-secondary: #E5DED2;
+  --brand-text-main: #232323;
+  --brand-text-muted: #685D54;
+  --brand-border: #A39382;
 }
 
 @theme inline {
@@ -10,11 +16,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  /* Brand Colors */
+  --color-brand-bg-main: var(--brand-bg-main);
+  --color-brand-bg-secondary: var(--brand-bg-secondary);
+  --color-brand-text-main: var(--brand-text-main);
+  --color-brand-text-muted: var(--brand-text-muted);
+  --color-brand-border: var(--brand-border);
+
+  /* Interaction Tokens */
+  --transition-apple: all 0.3s ease-in-out;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--brand-bg-main);
+  color: var(--brand-text-main);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

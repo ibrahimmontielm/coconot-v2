@@ -2,10 +2,11 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link"; // Added import for CTA buttons
 import { CtaButton } from "@/components/ui/CtaButton"; // Added unified CtaButton
+import { FeatureBlock } from "@/components/common/FeatureBlock";
 import { ValuePropositionSection } from "@/components/ValuePropositionSection";
 
 // 1. FIXED: Removed the broken 404 URL (1605647616113) and ensured 8 valid items
@@ -20,32 +21,14 @@ const CARDS = [
   "/images/carrusel8.png",
 ];
 
-const FEATURES = [
-  {
-    title: "Verificación Rigurosa",
-    description: "Cada agencia en nuestra plataforma pasa por un proceso de verificación manual para asegurar calidad y confianza.",
-    image: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    title: "Conexión Directa",
-    description: "Sin intermediarios. Contacta directamente a los tomadores de decisiones de las agencias que te interesan.",
-    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    title: "Portfolio Validado",
-    description: "Explora casos de éxito reales y comprobados. Lo que ves es lo que obtienes.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
-  },
-];
-
 export default function Home() {
   const { scrollY } = useScroll();
 
   return (
-    <div className="flex flex-col w-full bg-[#F9F9F7]">
+    <div className="flex flex-col w-full bg-brand-bg-main">
       <HeroSection scrollY={scrollY} />
       <ValuePropositionSection />
-      <FeaturesSection />
+      <FeatureBlock />
     </div>
   );
 }
@@ -69,27 +52,35 @@ function HeroSection({ scrollY }: { scrollY: any }) {
         className="z-10 text-center px-4 max-w-4xl mx-auto absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full pointer-events-none"
       >
         <div className="pointer-events-auto"> {/* Inner div to re-enable pointer events for buttons */}
-          <h1 className="text-4xl md:text-7xl font-bold tracking-tight text-gray-900 leading-[1.1] mb-8">
+          <h1 className="text-4xl md:text-7xl font-bold tracking-tight text-brand-text-main leading-[1.1] mb-8">
             Unimos marcas con <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-purple-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A39382] to-[#685D54]">
               Agencias de Marketing
             </span>{" "}
-            verificadas.
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A39382] to-[#685D54]">
+              verificadas.
+            </span>
           </h1>
-          <p className="mt-4 text-xl text-gray-600 font-light mb-10 max-w-2xl mx-auto">
+          <p className="mt-4 text-xl text-brand-text-muted font-light mb-10 max-w-2xl mx-auto">
             La plataforma premium para encontrar el talento creativo que tu empresa necesita.
           </p>
 
           {/* CTA Buttons restaurados */}
           <div className="flex items-center justify-center gap-4">
             <Link href="/registro">
-              <CtaButton size="lg" className="px-8 h-12 text-base shadow-lg cursor-pointer">
+              <Button
+                size="lg"
+                className="px-8 h-12 text-base cursor-pointer bg-[#F7F6F2] text-[#232323] border border-[#E5DED2] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:bg-gradient-to-r hover:from-[#A39382] hover:to-[#685D54] hover:text-[#F7F6F2] hover:shadow-xl transition-all duration-300"
+              >
                 Soy Agencia
-              </CtaButton>
+              </Button>
             </Link>
-            <CtaButton size="lg" className="px-8 h-12 text-base bg-white/50 backdrop-blur-sm border border-gray-200">
+            <Button
+              size="lg"
+              className="px-8 h-12 text-base cursor-pointer bg-[#F7F6F2] text-[#232323] border border-[#E5DED2] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] hover:bg-gradient-to-r hover:from-[#A39382] hover:to-[#685D54] hover:text-[#F7F6F2] hover:shadow-xl transition-all duration-300"
+            >
               Soy Negocio
-            </CtaButton>
+            </Button>
           </div>
         </div>
       </motion.div>
@@ -101,9 +92,43 @@ function HeroSection({ scrollY }: { scrollY: any }) {
 }
 
 function OrbitalCards() {
+  const [radius, setRadius] = useState(550);
+  const [containerSize, setContainerSize] = useState(1200);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const updateDimensions = () => {
+      const width = window.innerWidth;
+      const isMob = width < 768;
+      setIsMobile(isMob);
+
+      // Fluid radius calculation (Linear interpolation)
+      // Mobile (375px) -> 190px radius
+      // Desktop (1200px) -> 550px radius
+      const minRadius = 190;
+      const maxRadius = 550;
+      const minWidth = 375;
+      const maxWidth = 1200;
+
+      let fluidRadius = minRadius + (width - minWidth) * (maxRadius - minRadius) / (maxWidth - minWidth);
+      fluidRadius = Math.max(minRadius, Math.min(maxRadius, fluidRadius));
+
+      setRadius(fluidRadius);
+      // Container size should be slightly larger than the orbit to accommodate card dimensions
+      setContainerSize(Math.max(width, fluidRadius * 2.5));
+    };
+
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
+    return () => window.removeEventListener("resize", updateDimensions);
+  }, []);
+
   return (
     // Centered exactly in the viewport
-    <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] pointer-events-none z-0">
+    <div
+      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0"
+      style={{ width: containerSize, height: containerSize }}
+    >
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
@@ -111,11 +136,16 @@ function OrbitalCards() {
       >
         {CARDS.map((src, index) => {
           const angle = (index * 360) / CARDS.length;
-          // Radius: Very large (550px) to create the empty center "hole" for text
-          const radius = 550;
-
           return (
-            <CardItem key={index} src={src} angle={angle} radius={radius} index={index} total={CARDS.length} />
+            <CardItem
+              key={index}
+              src={src}
+              angle={angle}
+              radius={radius}
+              index={index}
+              total={CARDS.length}
+              isMobile={isMobile}
+            />
           );
         })}
       </motion.div>
@@ -123,22 +153,26 @@ function OrbitalCards() {
   );
 }
 
-function CardItem({ src, angle, radius, index, total }: { src: string; angle: number; radius: number; index: number; total: number }) {
+function CardItem({ src, angle, radius, index, total, isMobile }: { src: string; angle: number; radius: number; index: number; total: number; isMobile: boolean }) {
   const rad = (angle * Math.PI) / 180;
   const x = Math.cos(rad) * radius;
   const y = Math.sin(rad) * radius;
 
-  // Wave delay: sequential flip
+  // Dynamic offset based on a percentage of current card sizes to keep them centered on the orbit path
+  // Card is 80x120 on mobile, 140x220 on desktop
+  const offsetX = isMobile ? 40 : 70;
+  const offsetY = isMobile ? 60 : 110;
+
   return (
     <motion.div
       style={{
         position: "absolute",
         left: "50%",
         top: "50%",
-        x: x - 60,
-        y: y - 80,
+        x: x - offsetX,
+        y: y - offsetY,
       }}
-      className="w-[120px] h-[180px] md:w-[140px] md:h-[220px]"
+      className="w-[80px] h-[120px] md:w-[140px] md:h-[220px]"
     >
       <motion.div
         animate={{ rotate: -360 }}
@@ -162,7 +196,7 @@ function CardItem({ src, angle, radius, index, total }: { src: string; angle: nu
         >
           {/* Front Face: Image + Button */}
           <div
-            className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-[3px] border-white/80 bg-gray-200 shadow-xl"
+            className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-[3px] border-brand-bg-main/80 bg-brand-bg-secondary shadow-xl"
             style={{
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
@@ -198,62 +232,7 @@ function CardItem({ src, angle, radius, index, total }: { src: string; angle: nu
   );
 }
 
-function FeaturesSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+// Removed unused FeaturesSection
 
-  return (
-    <section ref={containerRef} className="relative h-[300vh] bg-[#F9F9F7]">
-      <div className="sticky top-0 h-screen flex items-center justify-center overflow-hidden">
-        <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 h-full items-center">
-
-          {/* Static Left Column */}
-          <div className="flex flex-col justify-center h-full relative z-10 p-8">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900 leading-tight">
-              Transformando la <br /> industria creativa.
-            </h2>
-            <p className="text-xl text-gray-500 max-w-md leading-relaxed">
-              Descubre cómo Coconot está redefiniendo la manera en que las empresas contratan servicios de marketing.
-            </p>
-          </div>
-
-          {/* Scrolling Right Column (Visuals) */}
-          <div className="h-full flex items-center justify-center relative">
-            <div className="relative w-full max-w-md h-[500px] overflow-hidden rounded-[2.5rem] shadow-2xl bg-gray-50 border border-gray-100">
-              <div className="absolute inset-0 bg-gray-100/50" />
-              <motion.div
-                style={{
-                  y: useTransform(scrollYProgress, [0, 1], ["0%", "-66.66%"])
-                }}
-                className="absolute top-0 left-0 w-full h-[300%] flex flex-col"
-              >
-                {FEATURES.map((feature, i) => (
-                  <div key={i} className="w-full h-1/3 flex flex-col relative p-4">
-                    <div className="relative w-full h-full rounded-3xl overflow-hidden group">
-                      <Image
-                        src={feature.image}
-                        alt={feature.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
-                        <h3 className="text-2xl font-bold mb-2">{feature.title}</h3>
-                        <p className="text-base text-gray-200 opacity-90 leading-snug">{feature.description}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  );
-}
 
 

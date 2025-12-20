@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export function ValuePropositionSection() {
     return (
-        <section className="relative w-full py-24 md:py-32 bg-[#F9F9F7] overflow-hidden flex items-center justify-center">
+        <section className="relative w-full py-24 md:py-32 bg-brand-bg-secondary overflow-hidden flex items-center justify-center">
             {/* Background Animation (Infinite Particle Mesh) */}
             <ParticleMeshBackground />
 
@@ -17,7 +17,7 @@ export function ValuePropositionSection() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: false }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-sm md:text-base font-medium tracking-widest text-gray-400 uppercase leading-relaxed"
+                        className="text-sm md:text-base font-medium tracking-widest text-brand-text-muted/60 uppercase leading-relaxed"
                     >
                         <span className="block mb-1">___</span>
                         MARKETING PARA TU
@@ -33,12 +33,12 @@ export function ValuePropositionSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: false, margin: "-10%" }} // Triggers when 10% in view, repeats on exit/entry
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.1] tracking-tight"
+                        className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-text-main leading-[1.1] tracking-tight"
                     >
                         Encuentra servicios de branding,{" "}
-                        <span className="text-gray-900">creación de contenido</span>, gestión de redes,
+                        <span className="text-brand-text-main">creación de contenido</span>, gestión de redes,
                         publicidad, páginas web y más +{" "}
-                        <span className="text-gray-500 italic font-serif">en un solo lugar.</span>
+                        <span className="text-brand-text-muted italic font-serif">en un solo lugar.</span>
                     </motion.h2>
                 </div>
             </div>
@@ -121,7 +121,7 @@ function ParticleMeshBackground() {
 
                     if (distance < connectionDistance) {
                         const opacity = 1 - distance / connectionDistance;
-                        ctx.strokeStyle = `rgba(200, 180, 220, ${opacity * 0.15})`; // Subtle orange/purple tint
+                        ctx.strokeStyle = `rgba(163, 147, 130, ${opacity * 0.2})`; // Brand Beige Tint
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);

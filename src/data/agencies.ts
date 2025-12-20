@@ -75,5 +75,17 @@ export const agencies: Agency[] = [
             "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=500",
             "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=500"
         ]
+    },
+    {
+        id: "ZN6j4B8EX0HztG5rnzc",
+        name: "Agencia de PRUEBA FUNCIONAL",
+        description: "Esta agencia es solo para verificar la coincidencia del ID.",
+        services: ["Pruebas", "Desarrollo", "Coincidencia de ID"],
+        location: "México City",
+        priceRange: "$10,000 - $20,000 MXN / mes",
+        isVerified: true,
+        specialty: "Pruebas de Integración",
+        image: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=600",
+        portfolio: []
     }
 ];

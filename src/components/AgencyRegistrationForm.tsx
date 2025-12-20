@@ -88,6 +88,9 @@ export function AgencyRegistrationForm() {
                 image: imageUrl,
                 specialty: formData.specialty,
                 portfolio: portfolio,
+                website: portfolioLinks.web,
+                instagram: portfolioLinks.instagram,
+                behance: portfolioLinks.behance,
             });
 
             setSuccess(true);
@@ -112,18 +115,18 @@ export function AgencyRegistrationForm() {
     };
 
     return (
-        <div className="w-full bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        <div className="w-full bg-brand-bg-secondary p-8 rounded-3xl shadow-xl border border-brand-border/20">
             {success ? (
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-12"
                 >
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-brand-bg-main rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-border/20">
                         <span className="text-3xl">🎉</span>
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">¡Registro Exitoso!</h3>
-                    <p className="text-gray-500">Tu agencia ha sido enviada para revisión y aparecerá pronto en el marketplace.</p>
+                    <h3 className="text-2xl font-bold text-brand-text-main mb-2">¡Registro Exitoso!</h3>
+                    <p className="text-brand-text-muted">Tu agencia ha sido enviada para revisión y aparecerá pronto en el marketplace.</p>
                     <Button onClick={() => setSuccess(false)} variant="outline" className="mt-6">
                         Registrar otra agencia
                     </Button>
@@ -131,29 +134,29 @@ export function AgencyRegistrationForm() {
             ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-gray-900 border-b pb-2">Información General</h3>
+                        <h3 className="text-xl font-bold text-brand-text-main border-b border-brand-border/20 pb-2">Información General</h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Nombre de la Agencia *</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Nombre de la Agencia *</label>
                                 <input
                                     type="text"
                                     name="name"
                                     value={formData.name}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="Ej. Studio Creativo"
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Ciudad y Estado *</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Ciudad y Estado *</label>
                                 <select
                                     name="location"
                                     value={formData.location}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main transition-all duration-300"
                                 >
                                     {LOCATION_OPTIONS.map(option => (
                                         <option key={option} value={option}>{option}</option>
@@ -163,54 +166,54 @@ export function AgencyRegistrationForm() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Logo (URL)</label>
+                            <label className="block text-sm font-medium text-brand-text-muted mb-1">Logo (URL)</label>
                             <input
                                 type="url"
                                 name="image"
                                 value={formData.image}
                                 onChange={handleInputChange}
-                                className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                 placeholder="https://... (o Google Drive pública)"
                             />
-                            <p className="text-xs text-gray-400 mt-1">Pega la URL de tu logo. Soporta links directos o de Google Drive.</p>
+                            <p className="text-xs text-brand-text-muted/60 mt-1">Pega la URL de tu logo. Soporta links directos o de Google Drive.</p>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Descripción *</label>
+                            <label className="block text-sm font-medium text-brand-text-muted mb-1">Descripción *</label>
                             <textarea
                                 name="description"
                                 value={formData.description}
                                 onChange={handleInputChange}
                                 required
                                 rows={4}
-                                className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50 resize-none"
+                                className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300 resize-none"
                                 placeholder="Cuéntanos sobre tu agencia, tu enfoque y por qué los clientes deberían elegirte."
                             />
                         </div>
                     </div>
 
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-gray-900 border-b pb-2 pt-4">Servicios y Especialidad</h3>
+                        <h3 className="text-xl font-bold text-brand-text-main border-b border-brand-border/20 pb-2 pt-4">Servicios y Especialidad</h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Especialidad Principal</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Especialidad Principal</label>
                                 <input
                                     type="text"
                                     name="specialty"
                                     value={formData.specialty}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="Ej. E-commerce, Branding, etc."
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Rango de Precios</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Rango de Precios</label>
                                 <select
                                     name="priceRange"
                                     value={formData.priceRange}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main transition-all duration-300"
                                 >
                                     {PRICE_OPTIONS.map(option => (
                                         <option key={option} value={option}>{option}</option>
@@ -220,16 +223,16 @@ export function AgencyRegistrationForm() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">Servicios Ofrecidos</label>
+                            <label className="block text-sm font-medium text-brand-text-muted mb-2">Servicios Ofrecidos</label>
                             <div className="flex flex-wrap gap-2">
                                 {SERVICES_OPTIONS.map((service) => (
                                     <button
                                         key={service}
                                         type="button"
                                         onClick={() => toggleService(service)}
-                                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${selectedServices.includes(service)
-                                            ? "bg-purple-600 text-white shadow-md transform scale-105"
-                                            : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${selectedServices.includes(service)
+                                            ? "bg-brand-text-main text-brand-bg-main shadow-md transform scale-105"
+                                            : "bg-brand-bg-main text-brand-text-muted hover:bg-brand-border/20"
                                             }`}
                                     >
                                         {service}
@@ -240,39 +243,39 @@ export function AgencyRegistrationForm() {
                     </div>
 
                     <div className="space-y-4">
-                        <h3 className="text-xl font-bold text-gray-900 border-b pb-2 pt-4">Portafolio y Contacto</h3>
+                        <h3 className="text-xl font-bold text-brand-text-main border-b border-brand-border/20 pb-2 pt-4">Portafolio y Contacto</h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Sitio Web</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Sitio Web</label>
                                 <input
                                     type="text"
                                     name="web"
                                     value={portfolioLinks.web}
                                     onChange={handlePortfolioChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="https://..."
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Instagram</label>
                                 <input
                                     type="text"
                                     name="instagram"
                                     value={portfolioLinks.instagram}
                                     onChange={handlePortfolioChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="https://instagram.com/..."
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Behance / Otro</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Behance / Otro</label>
                                 <input
                                     type="text"
                                     name="behance"
                                     value={portfolioLinks.behance}
                                     onChange={handlePortfolioChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="https://behance.net/..."
                                 />
                             </div>
@@ -280,25 +283,25 @@ export function AgencyRegistrationForm() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">WhatsApp (Teléfono)</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">WhatsApp (Teléfono)</label>
                                 <input
                                     type="tel"
                                     name="whatsapp"
                                     value={formData.whatsapp}
                                     onChange={handleInputChange}
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="+52 55..."
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Email de Contacto *</label>
+                                <label className="block text-sm font-medium text-brand-text-muted mb-1">Email de Contacto *</label>
                                 <input
                                     type="email"
                                     name="email"
                                     value={formData.email}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 bg-gray-50"
+                                    className="w-full px-4 py-2 rounded-xl border border-brand-border/40 focus:outline-none focus:ring-2 focus:ring-brand-text-main/10 focus:border-brand-text-main bg-brand-bg-main/50 text-brand-text-main placeholder:text-brand-text-main/40 transition-all duration-300"
                                     placeholder="hola@agencia.com"
                                 />
                             </div>
@@ -310,9 +313,10 @@ export function AgencyRegistrationForm() {
                     <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full h-14 text-lg font-bold bg-gradient-to-r from-orange-500 to-purple-600 hover:from-orange-600 hover:to-purple-700 text-white shadow-lg transition-transform transform hover:scale-[1.01]"
+                        variant="primary"
+                        className="w-full h-14 text-lg"
                     >
-                        {loading ? "Registrar Agencia" : "Registrar Agencia"}
+                        {loading ? "Registrando..." : "Registrar Agencia"}
                     </Button>
                 </form>
             )}

@@ -38,17 +38,17 @@ const PROCESS_STEPS = [
 
 export default function AboutPage() {
     return (
-        <div className="bg-[#F9F9F7] min-h-screen">
+        <div className="bg-brand-bg-main min-h-screen">
             <HeroPrismSection />
             <ProcessSection />
-            <div className="h-screen flex items-center justify-center bg-black text-white">
+            <div className="h-screen flex items-center justify-center bg-brand-text-main text-brand-bg-main">
                 <div className="text-center">
                     <h2 className="text-4xl font-bold mb-8">¿Listo para empezar?</h2>
                     <div className="flex gap-4 justify-center">
                         <Link href="/registro">
                             <Button
                                 variant="outline"
-                                className="text-white border-white hover:bg-gradient-to-r hover:from-orange-400 hover:to-purple-500 hover:border-transparent hover:shadow-xl hover:shadow-orange-500/30 hover:scale-[1.02] transition-all duration-500"
+                                className="text-brand-bg-main border-brand-bg-main/30 hover:bg-brand-bg-main/10"
                             >
                                 Soy Agencia
                             </Button>
@@ -56,7 +56,7 @@ export default function AboutPage() {
                         <Link href="/">
                             <Button
                                 variant="outline"
-                                className="text-white border-white hover:bg-gradient-to-r hover:from-orange-400 hover:to-purple-500 hover:border-transparent hover:shadow-xl hover:shadow-orange-500/30 hover:scale-[1.02] transition-all duration-500"
+                                className="text-brand-bg-main border-brand-bg-main/30 hover:bg-brand-bg-main/10"
                             >
                                 Soy Negocio
                             </Button>
@@ -72,6 +72,21 @@ export default function AboutPage() {
 
 function HeroPrismSection() {
     const containerRef = useRef<HTMLDivElement>(null);
+    const [geometry, setGeometry] = useState({ tz: '10rem', perspective: '1000px' });
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth < 768) {
+                setGeometry({ tz: '8rem', perspective: '800px' });
+            } else {
+                setGeometry({ tz: '10rem', perspective: '1000px' });
+            }
+        };
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end start"],
@@ -90,16 +105,19 @@ function HeroPrismSection() {
     const scale = useTransform(scrollYProgress, [0.85, 1], [1, 0.8]);
 
     return (
-        <div ref={containerRef} className="h-[400vh] relative z-10 bg-[#F9F9F7]">
-            <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center perspective-1000">
+        <div ref={containerRef} className="h-[400vh] relative z-10 bg-brand-bg-main">
+            <div
+                className="sticky top-0 h-screen overflow-hidden flex items-center justify-center transition-all duration-700 ease-in-out"
+                style={{ perspective: geometry.perspective }}
+            >
                 <motion.div style={{ opacity, scale }} className="relative w-full h-full flex items-center justify-center">
 
                     {/* Fixed Text Layer - FRONT (z-20) */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
-                        <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-center text-gray-900 drop-shadow-sm">
+                        <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-center text-brand-text-main drop-shadow-sm">
                             About us
                         </h1>
-                        <p className="text-xl md:text-2xl mt-4 max-w-lg text-center font-light text-gray-600 drop-shadow-sm">
+                        <p className="text-xl md:text-2xl mt-4 max-w-lg text-center font-light text-brand-text-muted drop-shadow-sm">
                             Unimos marcas con Agencias de Marketing verificadas.
                         </p>
                     </div>
@@ -119,9 +137,9 @@ function HeroPrismSection() {
                                 return (
                                     <div
                                         key={index}
-                                        className="absolute inset-0 bg-white backface-hidden border border-gray-100/20 shadow-xl"
+                                        className="absolute inset-0 bg-brand-bg-secondary backface-hidden border border-brand-border/20 shadow-xl"
                                         style={{
-                                            transform: `rotateY(${rotation}deg) translateZ(10rem)`,
+                                            transform: `rotateY(${rotation}deg) translateZ(${geometry.tz})`,
                                         }}
                                     >
                                         <div className="relative w-full h-full">
@@ -157,7 +175,7 @@ function ProcessSection() {
             <div className="flex flex-col md:flex-row">
 
                 {/* Left Column: Sticky Text */}
-                <div className="w-full md:w-1/2 h-[50vh] md:h-screen sticky top-0 flex items-center justify-center p-8 bg-[#F9F9F7] md:bg-white z-10">
+                <div className="w-full md:w-1/2 h-[50vh] md:h-screen sticky top-0 flex items-center justify-center p-8 bg-brand-bg-main md:bg-brand-bg-main z-10">
                     <div className="max-w-md w-full relative h-40">
                         {PROCESS_STEPS.map((step, index) => (
                             <motion.div
@@ -171,10 +189,10 @@ function ProcessSection() {
                                 }}
                                 transition={{ duration: 0.5 }}
                             >
-                                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                                <h3 className="text-3xl md:text-4xl font-bold text-brand-text-main mb-4">
                                     {step.title}
                                 </h3>
-                                <p className="text-lg text-gray-600 leading-relaxed">
+                                <p className="text-lg text-brand-text-muted leading-relaxed">
                                     {step.description}
                                 </p>
                             </motion.div>
@@ -209,7 +227,7 @@ function ProcessImageStep({ step, index, onInView }: { step: any, index: number,
     }, [isInView, onInView]);
 
     return (
-        <div ref={ref} className="h-screen w-full flex items-center justify-center p-8 bg-white border-l border-gray-100">
+        <div ref={ref} className="h-screen w-full flex items-center justify-center p-8 bg-brand-bg-main border-l border-brand-border/20">
             <div className="relative w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                     src={step.image}
